@@ -91,6 +91,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Simpan ~/.m2/repository antar-run (kunci: hash pom.xml). Tanpa ini tiap varian mengunduh semua
+          # dependency dari Maven Central dan sesekali ditolak 429 Too Many Requests (gagal 11 dan 12 Des 2026).
+          cache: maven
 
       # Disimpan ke hasil run (kunci "lingkungan"), supaya selisih kinerja antar-run bisa dikaitkan dengan
       # jenis mesin runner. Juga mencatat digest base image yang dipakai Dockerfile kandidat.
@@ -136,7 +139,13 @@ jobs:
         working-directory: app-spring
         run: |
           mulai=$(date +%s)
-          mvn -B -q -DskipTests package
+          # Coba ulang bila Maven Central menolak sementara (429); jeda 30 lalu 90 detik.
+          for jeda in 30 90 0; do
+            mvn -B -q -DskipTests package && break
+            [ "$jeda" -eq 0 ] && exit 1
+            echo "::warning::Bangun Spring Boot gagal, coba lagi dalam $jeda detik"
+            sleep "$jeda"
+          done
           echo "{\"bangun_detik\": $(( $(date +%s) - mulai ))}" > ../ukur-bangun.json
           ls -la target/*.jar
           echo "java -jar target/*.jar" > ../perintah.txt
