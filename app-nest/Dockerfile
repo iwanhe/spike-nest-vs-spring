@@ -1,12 +1,12 @@
 # Image NestJS untuk S6. Dibangun dari hasil build (folder dist), jadi jalankan `npx nest build` lebih dulu.
 # Base image dikunci ke digest supaya build bisa diulang persis; Dependabot membuka PR bila ada digest baru.
-FROM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS pasang
+FROM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 AS pasang
 WORKDIR /app
 COPY package.json package-lock.json ./
 # npm 12 dipakai karena lockfile proyek dibuat dengannya. Hanya dependency saat berjalan yang dipasang.
 RUN npm install -g npm@12 && npm ci --omit=dev
 
-FROM node:24-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f
+FROM node:24-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=pasang /app/node_modules ./node_modules
