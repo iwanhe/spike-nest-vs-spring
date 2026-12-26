@@ -3,7 +3,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LayananDokumen } from './src/dokumen.mjs';
-import { PABRIK, URL_APLIKASI, URL_PEMILIK, admin, buatKunci, kodeBaru, siapkanSkema } from './src/uji-bersama.mjs';
+import { PABRIK, URL_APLIKASI, URL_PEMILIK, admin, buatKunci, kodeBaru, kosongkan, siapkanSkema } from './src/uji-bersama.mjs';
 
 const A = { unit: 'unit-a', pelaku: 'budi' };
 const B = { unit: 'unit-b', pelaku: 'sari' };
@@ -32,7 +32,7 @@ for (const pabrik of PABRIK) {
       orm = await pabrik(URL_APLIKASI);
       satuKoneksi = await pabrik(URL_APLIKASI, { koneksi: 1 });
       const layanan = new LayananDokumen(orm, await buatKunci());
-      await admin.query('truncate uji_orm.dokumen, uji_orm.audit_baca');
+      await kosongkan();
       idA = await layanan.simpan(A, { kode: kodeBaru(), nilai: '1', isi: 'milik A' });
       idB = await layanan.simpan(B, { kode: kodeBaru(), nilai: '2', isi: 'milik B' });
     });

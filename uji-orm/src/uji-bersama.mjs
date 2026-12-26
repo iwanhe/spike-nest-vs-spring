@@ -25,6 +25,8 @@ export async function siapkanSkema() {
   await admin.query(await readFile(new URL('../db/01_skema.sql', import.meta.url), 'utf8'));
 }
 
+export const kosongkan = () => admin.query('truncate uji_orm.dokumen cascade');
+
 export async function buatKunci() {
   if (!process.env.BAO_ADDR) return new KunciMemori();
   const k = new KunciOpenBao(process.env.BAO_ADDR, process.env.BAO_TOKEN);

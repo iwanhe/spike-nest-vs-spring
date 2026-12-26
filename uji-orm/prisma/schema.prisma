@@ -16,14 +16,36 @@ model Dokumen {
   isiTersandi    Bytes   @map("isi_tersandi")
   kunciTersandi  String  @map("kunci_tersandi")
 
+  baris          DokumenBaris[]
+  audit          AuditBaca[]
+
+  @@unique([unit, kode])
+  @@unique([id, unit])
   @@map("dokumen")
+}
+
+model DokumenBaris {
+  id        BigInt  @id @default(autoincrement())
+  dokumenId String  @map("dokumen_id") @db.Uuid
+  unit      String
+  nama      String
+  jumlah    Decimal @db.Decimal(20, 6)
+  harga     Decimal @db.Decimal(20, 2)
+  dokumen   Dokumen @relation(fields: [dokumenId, unit], references: [id, unit], onDelete: Cascade)
+
+  @@index([dokumenId, unit])
+  @@map("dokumen_baris")
 }
 
 model AuditBaca {
   id        BigInt   @id @default(autoincrement())
   dokumenId String   @map("dokumen_id") @db.Uuid
+  unit      String
   pelaku    String
   pada      DateTime @default(now()) @db.Timestamptz
 
+  dokumen   Dokumen  @relation(fields: [dokumenId, unit], references: [id, unit])
+
+  @@index([dokumenId, unit])
   @@map("audit_baca")
 }

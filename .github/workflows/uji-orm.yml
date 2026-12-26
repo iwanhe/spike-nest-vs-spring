@@ -1,4 +1,4 @@
-name: Uji ORM (RLS dan enkripsi)
+name: Uji ORM (RLS, enkripsi, NestJS)
 
 on:
   push:
@@ -12,7 +12,7 @@ jobs:
   uji:
     name: PostgreSQL ${{ matrix.pg }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -64,3 +64,10 @@ jobs:
             server -dev -dev-root-token-id="$BAO_TOKEN" -dev-listen-address=0.0.0.0:8200
           for _ in $(seq 1 30); do curl -sf "$BAO_ADDR/v1/sys/health" > /dev/null && break; sleep 1; done
           npm test
+
+      # S12: hanya mencatat angka, tidak menggagalkan build. Mesin CI dipakai bersama, jadi bandingkan antar-ORM saja.
+      - name: Ukur performa
+        env:
+          BAO_ADDR: http://localhost:8200
+          BAO_TOKEN: token_dev_only
+        run: npm run --silent ukur | tee -a "$GITHUB_STEP_SUMMARY"

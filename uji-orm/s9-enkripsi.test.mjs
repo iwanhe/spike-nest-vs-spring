@@ -2,7 +2,7 @@
 import { after, before, describe, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { LayananDokumen } from './src/dokumen.mjs';
-import { PABRIK, URL_APLIKASI, admin, buatKunci, kodeBaru, siapkanSkema } from './src/uji-bersama.mjs';
+import { PABRIK, URL_APLIKASI, admin, buatKunci, kodeBaru, kosongkan, siapkanSkema } from './src/uji-bersama.mjs';
 
 const A = { unit: 'unit-a', pelaku: 'budi' };
 const RAHASIA = 'Komposisi: bahan X 12,5% dan bahan Y 87,5%';
@@ -22,7 +22,7 @@ for (const pabrik of PABRIK) {
       layanan.simpan(A, { kode: kodeBaru(), nilai: '1', isi: RAHASIA, ...tambahan });
 
     before(async () => {
-      await admin.query('truncate uji_orm.dokumen, uji_orm.audit_baca');
+      await kosongkan();
       orm = await pabrik(URL_APLIKASI);
       kunci = await buatKunci();
       layanan = new LayananDokumen(orm, kunci);
@@ -95,7 +95,7 @@ for (const pabrik of PABRIK) {
     });
 
     test('angka desimal tidak berubah: simpan, baca, dan jumlah', async () => {
-      await admin.query('truncate uji_orm.dokumen, uji_orm.audit_baca');
+      await kosongkan();
       const besar = await simpan({ nilai: '12345678901234.123456' });
       await simpan({ nilai: '0.1' });
       await simpan({ nilai: '0.2' });
