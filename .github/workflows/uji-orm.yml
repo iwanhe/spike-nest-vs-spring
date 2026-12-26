@@ -1,0 +1,73 @@
+name: Uji ORM (RLS, enkripsi, NestJS)
+
+on:
+  push:
+    paths: ["uji-orm/**", ".github/workflows/uji-orm.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uji:
+    name: PostgreSQL ${{ matrix.pg }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        pg: ["17", "18"]
+
+    services:
+      db:
+        image: postgres:${{ matrix.pg }}
+        env:
+          POSTGRES_USER: spike
+          POSTGRES_PASSWORD: spike_dev_only
+          POSTGRES_DB: spike
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U spike -d spike"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgres://spike:spike_dev_only@localhost:5432/spike
+
+    defaults:
+      run:
+        working-directory: uji-orm
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm run siapkan
+      - run: npm audit --omit=dev --audit-level=high
+
+      - name: Uji dengan kunci di memori
+        run: npm test
+
+      # Mode dev: tanpa penyimpanan tetap dan token tetap. Hanya untuk uji.
+      - name: Uji dengan OpenBao
+        env:
+          BAO_ADDR: http://localhost:8200
+          BAO_TOKEN: token_dev_only
+        run: |
+          docker run -d --name bao -p 8200:8200 openbao/openbao:2.7.4 \
+            server -dev -dev-root-token-id="$BAO_TOKEN" -dev-listen-address=0.0.0.0:8200
+          for _ in $(seq 1 30); do curl -sf "$BAO_ADDR/v1/sys/health" > /dev/null && break; sleep 1; done
+          npm test
+
+      # S12: hanya mencatat angka, tidak menggagalkan build. Mesin CI dipakai bersama, jadi bandingkan antar-ORM saja.
+      - name: Ukur performa
+        env:
+          BAO_ADDR: http://localhost:8200
+          BAO_TOKEN: token_dev_only
+        run: npm run --silent ukur | tee -a "$GITHUB_STEP_SUMMARY"
