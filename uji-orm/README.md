@@ -8,7 +8,9 @@ Kedua ORM menjalankan uji yang sama terhadap tabel dan aturan database yang sama
 | S8 | Row Level Security: data satu unit tidak terlihat atau berubah oleh unit lain, walaupun kode lupa memfilter |
 | S9 | Enkripsi kolom AES-256-GCM dengan kunci per baris, ganti kunci induk, audit pembacaan, dan presisi desimal |
 
-## Hasil (26 Des 2026, PostgreSQL 16, Node 22)
+## Hasil (26 Des 2026)
+
+Lulus di PostgreSQL 16 dengan Node 22 (lokal), serta PostgreSQL 17 dan 18 dengan Node 24 (GitHub Actions).
 
 | | TypeORM | Prisma |
 |---|---|---|
