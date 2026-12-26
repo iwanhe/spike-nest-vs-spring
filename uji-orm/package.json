@@ -1,0 +1,23 @@
+{
+  "name": "uji-orm",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "siapkan": "prisma generate",
+    "test": "node --test --test-concurrency=1"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "typeorm": "1.1.4"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  },
+  "overrides": {
+    "mysql2": "^3.24.7",
+    "effect": "^3.22.1"
+  }
+}

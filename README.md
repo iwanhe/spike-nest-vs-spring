@@ -78,6 +78,7 @@ Angka kinerja berasal dari mesin CI yang dipakai bersama; satu kandidat bisa ber
 | `erp-tiruan/` | ERP tiruan dengan mode gangguan, untuk S5 |
 | `idp/` | Realm Keycloak untuk S6 |
 | `uji-penerimaan/` | Uji kotak hitam S1, S2, S4, S5, S6 (`node --test`) |
+| `uji-orm/` | Uji RLS (S8) dan enkripsi kolom (S9) untuk TypeORM dan Prisma, lihat [README-nya](uji-orm/README.md) |
 | `skrip/` | Skrip ukur: waktu siap, beban, mati paksa, ekspor, health check, image, pemindaian |
 | `.github/workflows/spike.yml` | Alur uji otomatis untuk semua varian |
 
@@ -92,6 +93,8 @@ Angka kinerja berasal dari mesin CI yang dipakai bersama; satu kandidat bisa ber
 | S5 | Pengiriman ke ERP tepat satu kali lewat outbox | uji penerimaan dan `skrip/s5-mati-paksa.sh` |
 | S6 | Token Keycloak, peran, log JSON ber-ID korelasi, health check, image bukan root | uji penerimaan, `skrip/s6-operasional.sh`, `skrip/wadah.sh` |
 | S7 | Kerentanan dependency dan latihan menambal | `skrip/pindai.sh` |
+| S8 | Row Level Security: data antar-unit tidak bocor | `uji-orm/` |
+| S9 | Enkripsi kolom, ganti kunci, dan audit pembacaan | `uji-orm/` |
 
 ## Varian yang dijalankan
 
