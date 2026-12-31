@@ -12,7 +12,7 @@ penyedia identitas uji yang dibuat lalu dibuang. Jangan dipakai di server.
 Bagian ini diperbarui otomatis oleh alur GitHub Actions setelah setiap run terjadwal (06.17 WIB) atau manual di branch `main`.
 Jangan diedit dengan tangan: perubahan akan tertimpa pada run berikutnya. Data mentahnya ada di [`hasil/riwayat.jsonl`](hasil/riwayat.jsonl).
 
-**Run terakhir:** 30 Des 2026, 10.29 WIB, terjadwal, [run 52671338204](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/52671338204).
+**Run terakhir:** 31 Des 2026, 10.40 WIB, terjadwal, [run 52895616714](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/52895616714).
 
 | Ukuran | NestJS | Spring Boot | Spring Boot (heap 256 MB) |
 |---|---|---|---|
@@ -20,19 +20,19 @@ Jangan diedit dengan tangan: perubahan akan tertimpa pada run berikutnya. Data m
 | Uji penerimaan S1, S2, S4, S5 | 15 dari 15 | 15 dari 15 | 15 dari 15 |
 | Uji keamanan S6 | 5 dari 5 | 5 dari 5 | 5 dari 5 |
 | Mati paksa: persetujuan / pengiriman ERP | lulus / lulus | lulus / lulus | lulus / lulus |
-| Waktu sampai siap (detik) | 0,3 | 11,8 | 9,9 |
-| Memori saat diam (MB) | 111 | 452 | 394 |
-| Memori setelah beban (MB) | 333 | 552 | 485 |
-| Permintaan per detik, 10 koneksi | 2.864 | 3.511 | 4.279 |
-| Median waktu respons (ms) | 0,93 | 0,84 | 0,77 |
-| Laporan 1 juta baris (detik) | 1,1 | 1,8 | 1,6 |
-| Ekspor 1 juta baris (detik) | 7,1 | 15,1 | 15,3 |
+| Waktu sampai siap (detik) | -0,2 | 11 | 10,3 |
+| Memori saat diam (MB) | 108 | 456 | 407 |
+| Memori setelah beban (MB) | 315 | 579 | 495 |
+| Permintaan per detik, 10 koneksi | 3.487 | 4.638 | 4.615 |
+| Median waktu respons (ms) | 0,7 | 0,76 | 0,63 |
+| Laporan 1 juta baris (detik) | 1 | 1,6 | 1,3 |
+| Ekspor 1 juta baris (detik) | 6,8 | 17,2 | 13,6 |
 | Gerbang kerentanan | lulus | lulus | – |
 | Kerentanan paket saat berjalan (kritis / tinggi / sedang) | 0 / 0 / 1 | 0 / 0 / 1 | – |
 | Ukuran image (MB) | 94 | 195 | – |
 | Kerentanan OS di image (kritis / tinggi) | 1 / 11 dari 215 | 0 / 6 dari 233 | – |
 | Gerbang OS image (mode peringatan) | lulus | peringatan (6 temuan sudah ada perbaikan) | – |
-| Mesin CI | 4 inti, 15 GB, Intel(R) Xeon(R) 6975P-C | 4 inti, 16 GB, AMD EPYC 7763 64-Core Processor | 4 inti, 16 GB, INTEL(R) XEON(R) PLATINUM 8573C |
+| Mesin CI | 4 inti, 16 GB, AMD EPYC 9V45 96-Core Processor | 4 inti, 16 GB, INTEL(R) XEON(R) PLATINUM 8573C | 4 inti, 16 GB, AMD EPYC 9V74 80-Core Processor |
 
 Varian heap 256 MB tidak dipindai kerentanannya dan tidak dibuatkan image; jarnya sama dengan varian Spring Boot.
 
@@ -54,6 +54,7 @@ Varian heap 256 MB tidak dipindai kerentanannya dan tidak dibuatkan image; jarny
 
 | Waktu | Pemicu | NestJS | Spring Boot | Memori diam (MB), NestJS / Spring | Siap (detik), NestJS / Spring | Kerentanan NestJS (k / t / s) | Kerentanan Spring Boot (k / t / s) |
 |---|---|---|---|---|---|---|---|
+| [31 Des 2026, 10.40 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/52895616714) | terjadwal | ✅ lulus | ✅ lulus | 108 / 456 | -0,2 / 11 | 0 / 0 / 1 | 0 / 0 / 1 |
 | [30 Des 2026, 10.29 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/52671338204) | terjadwal | ✅ lulus | ✅ lulus | 111 / 452 | 0,3 / 11,8 | 0 / 0 / 1 | 0 / 0 / 1 |
 | [29 Des 2026, 11.38 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/52450174547) | terjadwal | ✅ lulus | ✅ lulus | 112 / 455 | 1 / 10,3 | 0 / 0 / 1 | 0 / 0 / 1 |
 | [28 Des 2026, 09.50 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/52212364422) | terjadwal | ✅ lulus | ✅ lulus | 112 / 453 | 0,6 / 10 | 0 / 0 / 1 | 0 / 0 / 1 |
@@ -63,7 +64,6 @@ Varian heap 256 MB tidak dipindai kerentanannya dan tidak dibuatkan image; jarny
 | [24 Des 2026, 10.13 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/51498396855) | terjadwal | ✅ lulus | ❌ gagal | 112 / 454 | 0,8 / 8,6 | 0 / 0 / 1 | 2 / 0 / 2 |
 | [23 Des 2026, 10.17 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/51236263343) | terjadwal | ✅ lulus | ❌ gagal | 109 / 451 | 0,1 / 10,2 | 0 / 0 / 1 | 2 / 0 / 1 |
 | [22 Des 2026, 10.52 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/50967008729) | terjadwal | ✅ lulus | ❌ gagal | 108 / 451 | 0,8 / 9,5 | 0 / 0 / 1 | 1 / 0 / 1 |
-| [21 Des 2026, 08.59 WIB](https://github.com/iwanhe/spike-nest-vs-spring/actions/runs/50711148012) | terjadwal | ✅ lulus | ✅ lulus | 111 / 453 | 0,8 / 7,6 | 0 / 0 / 2 | 0 / 0 / 1 |
 
 Angka kinerja berasal dari mesin CI yang dipakai bersama; satu kandidat bisa berbeda dua kali lipat antar-run. Baca trennya, bukan satu titik.
 <!-- HASIL-HARIAN:SELESAI -->
